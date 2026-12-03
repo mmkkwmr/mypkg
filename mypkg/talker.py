@@ -6,6 +6,7 @@ rclpy.init()                     #rclpyの初期化（最初に1回）
 node = Node("talker")            #ノード作成（nodeという「オブジェクト」を作成）
 pub = node.create_publisher(Int16, "countup", 10)   #パブリッシャ作成（型、トピック名、キュー長）
 n = 0
+
 def cb():               #タイマーで定期的に呼ばれるコールバック関数
     global n            #関数を抜けてもnがリセットされないようにしている
     msg = Int16()       #メッセージの「オブジェクト」
@@ -17,3 +18,4 @@ def cb():               #タイマーで定期的に呼ばれるコールバッ�
 def main():
     node.create_timer(0.5, cb)  #0.5秒ごとにcbを呼ぶタイマー
     rclpy.spin(node)            #実行（無限ループ。タイマーや送受信を処理し続ける）
+
